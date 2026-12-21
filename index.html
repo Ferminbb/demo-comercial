@@ -1301,7 +1301,8 @@ table.dt tfoot td {
           <div class="cart-stat hl"><span>Total presupuesto</span><strong id="c-total">$ 0</strong></div>
         </div>
         <div class="cart-actions">
-          <button type="button" class="btn-sm solid" id="btn-wa-quote">Enviar WhatsApp</button>
+          <button type="button" class="btn-sm solid" id="btn-img-quote">Copiar imagen</button>
+          <button type="button" class="btn-sm" id="btn-wa-quote">Texto WhatsApp</button>
           <button type="button" class="btn-sm accent" id="btn-pdf-quote">Presupuesto PDF</button>
           <button type="button" class="btn-sm" id="btn-xlsx-quote">Excel</button>
         </div>
@@ -1329,7 +1330,8 @@ table.dt tfoot td {
     <div class="modal-bar">
       <strong>Vista previa de presupuesto · Listo para imprimir o guardar PDF</strong>
       <div style="display:flex;gap:6px">
-        <button type="button" class="btn-sm solid" id="q-print">Imprimir / PDF</button>
+        <button type="button" class="btn-sm solid" id="q-copy-img">Copiar imagen</button>
+        <button type="button" class="btn-sm accent" id="q-print">Imprimir / PDF</button>
         <button type="button" class="btn-sm" id="q-close">Cerrar</button>
       </div>
     </div>
@@ -2058,6 +2060,187 @@ document.getElementById("btn-pdf-quote").addEventListener("click", () => {
 
 document.getElementById("q-close").addEventListener("click", () => document.getElementById("quote-modal").classList.remove("open"));
 document.getElementById("q-print").addEventListener("click", () => window.print());
+
+function renderQuoteCanvas(items) {
+  const scale = 2;
+  const W = 820;
+  const padX = 40;
+  const hasDto = items.some((i) => i.totalDtoPct > 0.05);
+  const rowH = 44;
+  const headerH = 112;
+  const tableHeadH = 38;
+  const footerH = 98;
+  const H = headerH + tableHeadH + items.length * rowH + footerH;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = W * scale;
+  canvas.height = H * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale, scale);
+
+  // Fondo papel marfil muy suave + borde sobrio
+  ctx.fillStyle = "#faf8f3";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(14, 14, W - 28, H - 28);
+  ctx.strokeStyle = "#dcd6ca";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(14.5, 14.5, W - 29, H - 29);
+
+  // Filete superior verde bosque
+  ctx.fillStyle = "#1c4a38";
+  ctx.fillRect(14, 14, W - 28, 4);
+
+  // Encabezado
+  ctx.fillStyle = "#1c1b18";
+  ctx.font = "600 24px Georgia, serif";
+  ctx.fillText("Distribuidora Austral", padX, 58);
+
+  const ivaLbl = state.conIva ? "Precios finales con IVA (21%)" : "Precios netos sin IVA";
+  ctx.fillStyle = "#767168";
+  ctx.font = "500 13px Inter, Segoe UI, sans-serif";
+  ctx.fillText("Presupuesto comercial  ·  " + ivaLbl, padX, 80);
+
+  const fechaStr = "Fecha: " + new Date().toLocaleDateString("es-AR");
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#44413b";
+  ctx.font = "600 13px Inter, Segoe UI, sans-serif";
+  ctx.fillText(fechaStr, W - padX, 58);
+  ctx.fillStyle = "#767168";
+  ctx.font = "400 12px Inter, Segoe UI, sans-serif";
+  ctx.fillText("Sujeto a lista vigente", W - padX, 78);
+
+  // Línea divisoria encabezado
+  ctx.strokeStyle = "#1c1b18";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(padX, 98);
+  ctx.lineTo(W - padX, 98);
+  ctx.stroke();
+
+  // Encabezado de tabla
+  const yHead = headerH + 22;
+  ctx.fillStyle = "#767168";
+  ctx.font = "700 11px Inter, Segoe UI, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("PRODUCTO", padX, yHead);
+  ctx.textAlign = "right";
+  const xCant = hasDto ? W - padX - 275 : W - padX - 215;
+  const xDto = W - padX - 210;
+  const xUnit = W - padX - 115;
+  const xSub = W - padX;
+  ctx.fillText("CANT.", xCant, yHead);
+  if (hasDto) ctx.fillText("DTO.", xDto, yHead);
+  ctx.fillText("UNITARIO", xUnit, yHead);
+  ctx.fillText("SUBTOTAL", xSub, yHead);
+
+  ctx.strokeStyle = "#dcd6ca";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(padX, headerH + tableHeadH - 4);
+  ctx.lineTo(W - padX, headerH + tableHeadH - 4);
+  ctx.stroke();
+
+  // Filas de productos
+  let y = headerH + tableHeadH + 25;
+  items.forEach((it, idx) => {
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#1c1b18";
+    ctx.font = "600 13.5px Inter, Segoe UI, sans-serif";
+    const maxName = hasDto ? 38 : 45;
+    const label = it.nombre.length > maxName ? it.nombre.slice(0, maxName - 1) + "…" : it.nombre;
+    ctx.fillText(label, padX, y);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#44413b";
+    ctx.font = "500 13.5px Inter, Segoe UI, sans-serif";
+    ctx.fillText(String(it.qty), xCant, y);
+
+    if (hasDto) {
+      ctx.fillStyle = "#9c3f1f";
+      ctx.font = "600 13px Inter, Segoe UI, sans-serif";
+      ctx.fillText("-" + it.totalDtoPct.toFixed(1).replace(".0", "") + "%", xDto, y);
+    }
+
+    ctx.fillStyle = "#44413b";
+    ctx.font = "500 13.5px Inter, Segoe UI, sans-serif";
+    ctx.fillText(fmtARS(it.final), xUnit, y);
+
+    ctx.fillStyle = "#1c1b18";
+    ctx.font = "700 13.5px Inter, Segoe UI, sans-serif";
+    ctx.fillText(fmtARS(it.subFinal), xSub, y);
+
+    if (idx < items.length - 1) {
+      ctx.strokeStyle = "#ece8e0";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padX, y + 16);
+      ctx.lineTo(W - padX, y + 16);
+      ctx.stroke();
+    }
+    y += rowH;
+  });
+
+  // Total final
+  const yTotLine = headerH + tableHeadH + items.length * rowH + 10;
+  ctx.strokeStyle = "#1c4a38";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(padX, yTotLine);
+  ctx.lineTo(W - padX, yTotLine);
+  ctx.stroke();
+
+  const bultos = items.reduce((s, i) => s + i.qty, 0);
+  const tot = items.reduce((s, i) => s + i.subFinal, 0);
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#44413b";
+  ctx.font = "600 14px Inter, Segoe UI, sans-serif";
+  ctx.fillText(`Total: ${bultos} bultos (${items.length} artículos)`, padX, yTotLine + 36);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#1c4a38";
+  ctx.font = "700 22px Inter, Segoe UI, sans-serif";
+  ctx.fillText(fmtARS(tot), W - padX, yTotLine + 38);
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#918c82";
+  ctx.font = "400 11px Inter, Segoe UI, sans-serif";
+  ctx.fillText("Distribuidora Austral · Presupuesto generado desde Lista Web Interactiva (Demo)", padX, H - 26);
+
+  return canvas;
+}
+
+async function copyQuoteAsImage() {
+  const items = getCartItems();
+  if (!items.length) { showToast("Agregá al menos 1 producto para copiar el presupuesto como imagen."); return; }
+
+  const canvas = renderQuoteCanvas(items);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  if (!blob) { showToast("No se pudo generar la imagen del presupuesto."); return; }
+
+  try {
+    if (navigator.clipboard && typeof ClipboardItem !== "undefined") {
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      showToast("Imagen copiada. Pegala directo en WhatsApp.");
+      return;
+    }
+  } catch (_) {}
+
+  // Respaldo: descarga directa en PNG si el navegador no habilita portapapeles de imagen
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Presupuesto_Distribuidora_Austral.png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  showToast("Imagen PNG descargada, lista para enviar por WhatsApp.");
+}
+
+document.getElementById("btn-img-quote").addEventListener("click", copyQuoteAsImage);
+document.getElementById("q-copy-img").addEventListener("click", copyQuoteAsImage);
 
 function exportExcel(rows, filename, sheetName) {
   if (typeof XLSX === "undefined") { showToast("Cargando exportador Excel, reintentá en un segundo."); return; }
