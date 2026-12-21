@@ -1219,7 +1219,7 @@ table.dt tfoot td {
 // =========================================================================
 const DEMO_USER = "demo2026";
 const DEMO_PASS = "austral2026";
-const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx2dyYpqAFhhqqZtmdJi4dgrvOxtg1hMCA00spT_x0dsqReYKgugJ6LUMilCr9OGWdc/exec";
+const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxzjquLynFdqmoSkHxNvL2BF9KDWa62vSaEKRKqMR5Zws3GBeLaYhndw-nWwzdSLz_L/exec";
 
 // =========================================================================
 // DATOS 100% FICTICIOS (DISTRIBUIDORA AUSTRAL S.R.L.)
@@ -1333,12 +1333,15 @@ function sendLeadToGoogleSheet(lead) {
   if (!GOOGLE_SHEET_WEBHOOK_URL) return;
 
   try {
-    fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-      method: "POST",
+    const qs = new URLSearchParams(lead).toString();
+    fetch(`${GOOGLE_SHEET_WEBHOOK_URL}?${qs}`, {
+      method: "GET",
       mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(lead)
-    }).catch(() => {});
+      keepalive: true
+    }).catch(() => {
+      const img = new Image();
+      img.src = `${GOOGLE_SHEET_WEBHOOK_URL}?${qs}`;
+    });
   } catch (_) {}
 }
 
