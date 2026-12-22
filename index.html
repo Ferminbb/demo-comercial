@@ -1108,8 +1108,8 @@ table.dt tfoot td {
         </div>
 
         <div class="f-group">
-          <label for="f-contacto">WhatsApp o correo <span class="opt">(opcional)</span></label>
-          <input class="f-input" id="f-contacto" type="text" placeholder="Ej. 291 555-1234 o nombre@empresa.com">
+          <label for="f-contacto">WhatsApp o correo</label>
+          <input class="f-input" id="f-contacto" type="text" placeholder="Ej. 291 555-1234 o nombre@empresa.com" required>
         </div>
 
         <button type="submit" class="gate-btn" id="gate-submit">Entrar a la demo</button>
@@ -1556,6 +1556,12 @@ document.getElementById("gate-form").addEventListener("submit", (e) => {
   const contacto = document.getElementById("f-contacto").value.trim();
   const errEl = document.getElementById("gate-err");
 
+  if (!nombre || !apellido || !empresa || !contacto) {
+    errEl.textContent = "Completá todos los campos (incluyendo tu WhatsApp o correo) para ingresar.";
+    errEl.style.display = "block";
+    return;
+  }
+
   if (user !== DEMO_USER || pass !== DEMO_PASS) {
     errEl.textContent = "Usuario o contraseña incorrectos. Revisá los datos de acceso al final del PDF.";
     errEl.style.display = "block";
@@ -1570,7 +1576,7 @@ document.getElementById("gate-form").addEventListener("submit", (e) => {
     nombre,
     apellido,
     empresa,
-    contacto: contacto || "-",
+    contacto,
     usuario: user,
     dispositivo: window.innerWidth <= 768 ? "Celular" : "PC / Escritorio",
     origen: window.location.href
