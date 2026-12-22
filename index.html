@@ -178,21 +178,6 @@ html, body {
   max-width: 490px;
 }
 
-.gate-photo {
-  margin: 0 0 20px 0;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-sm);
-}
-.gate-photo img {
-  display: block;
-  width: 100%;
-  height: 155px;
-  object-fit: cover;
-  object-position: center 55%;
-}
-
 .gate-points {
   list-style: none;
   margin: 0 0 26px 0;
@@ -891,189 +876,6 @@ table.dt tfoot td {
 
 .cart-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-/* ==================== CATÁLOGO VISUAL CON FOTOS ==================== */
-.cat-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-right: 2px;
-}
-
-.cat-hero {
-  position: relative;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  min-height: 148px;
-  display: flex;
-  align-items: flex-end;
-  flex-shrink: 0;
-  background: var(--forest);
-}
-.cat-hero img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 58%;
-}
-.cat-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(20, 48, 37, 0.88) 0%, rgba(20, 48, 37, 0.56) 52%, rgba(20, 48, 37, 0.12) 100%);
-}
-.cat-hero-in {
-  position: relative;
-  z-index: 1;
-  padding: 18px 22px;
-  max-width: 560px;
-  color: #ffffff;
-}
-.cat-hero-k {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 4px;
-}
-.cat-hero-in h2 {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 24px;
-  font-weight: 500;
-  margin: 0 0 4px 0;
-  line-height: 1.12;
-}
-.cat-hero-in p {
-  margin: 0;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.42;
-}
-
-.cat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  padding-bottom: 4px;
-}
-
-.p-card {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 7px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s;
-}
-.p-card:hover { border-color: var(--forest-2); }
-.p-card.in-cart { border-color: var(--forest); box-shadow: 0 0 0 1px var(--forest); }
-
-.p-img-box {
-  position: relative;
-  background: #f5f2eb;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border);
-}
-.p-img-box img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.p-rubro-tag {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.92);
-  color: #1c4a38;
-  padding: 2px 7px;
-  border-radius: 3px;
-  border: 1px solid rgba(28, 74, 56, 0.18);
-}
-.p-dto-tag {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  font-size: 10.5px;
-  font-weight: 700;
-  background: #b24b24;
-  color: #ffffff;
-  padding: 2px 7px;
-  border-radius: 3px;
-}
-
-.p-body {
-  padding: 11px 13px 12px 13px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 6px;
-}
-.p-name {
-  font-size: 13.2px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.28;
-}
-.p-meta {
-  font-size: 11px;
-  color: var(--muted);
-}
-.p-foot {
-  margin-top: auto;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.p-price-old {
-  display: block;
-  font-size: 10.5px;
-  color: var(--muted);
-  text-decoration: line-through;
-  font-variant-numeric: tabular-nums;
-}
-.p-price-now {
-  display: block;
-  font-size: 15.5px;
-  font-weight: 800;
-  color: var(--forest);
-  font-variant-numeric: tabular-nums;
-}
-html.dark .p-price-now { color: var(--ok); }
-
-.prod-thumb {
-  width: 34px;
-  height: 34px;
-  border-radius: 4px;
-  object-fit: cover;
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-  background: #f5f2eb;
-}
-.prod-cell-flex {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
 /* ==================== DRAWER LATERAL ==================== */
 .drawer-backdrop {
   position: fixed; inset: 0; background: rgba(16, 26, 22, 0.44);
@@ -1187,19 +989,13 @@ html.dark .p-price-now { color: var(--ok); }
   .gate-main { grid-template-columns: 1fr; gap: 28px; padding: 24px 18px 32px 18px; }
   .gate-copy h1 { font-size: 28px; }
   .metrics-strip { grid-template-columns: 1fr 1fr; }
-  .cat-grid { grid-template-columns: 1fr 1fr; }
   .user-lbl, .hide-md { display: none !important; }
 }
 
 @media (max-width: 640px) {
   .app { height: auto; min-height: 100vh; overflow: visible; }
   .main { overflow: visible; padding: 10px 10px 16px 10px; }
-  .view, .cat-scroll { overflow: visible; }
-  .cat-grid { grid-template-columns: 1fr; }
-  .cat-hero { min-height: 132px; }
-  .cat-hero-in { padding: 14px 15px; }
-  .cat-hero-in h2 { font-size: 20px; }
-  .prod-thumb { display: none; }
+  .view { overflow: visible; }
   .table-card { overflow: visible; }
   .table-scroll { overflow-y: visible; }
   .topbar { flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
@@ -1262,13 +1058,9 @@ html.dark .p-price-now { color: var(--ok); }
         Este entorno simula una distribuidora solo a modo de ejemplo: cada herramienta se diseña 100% a medida del rubro, los procesos y el requerimiento puntual de tu negocio.
       </p>
 
-      <div class="gate-photo">
-        <img src="img/hero_austral.jpg" alt="Ejemplo de fotografía de producto y catálogo comercial">
-      </div>
-
       <ul class="gate-points">
         <li><strong>Seguimiento comercial:</strong> ventas vs. objetivos, pedidos en curso, stock disponible y cuentas corrientes con detalle por cliente.</li>
-        <li><strong>Lista web y cotizador:</strong> descuentos por condición, cálculo con o sin IVA, presupuesto en PDF limpio y envío por WhatsApp.</li>
+        <li><strong>Lista web y cotizador:</strong> cálculo con y sin IVA, los descuentos que quieras aplicar, presupuesto en imagen o PDF limpio y envío por WhatsApp.</li>
         <li><strong>Datos cifrados y a medida:</strong> tu información real queda cifrada (nadie puede leer un dato sin contraseña) y se arma sobre las reglas y el estilo propio de tu empresa.</li>
       </ul>
 
@@ -1342,7 +1134,6 @@ html.dark .p-price-now { color: var(--ok); }
       <button type="button" class="nav-tab" data-tab="stock">Stock <span class="nav-cnt" id="b-stk">0</span></button>
       <button type="button" class="nav-tab" data-tab="cc">Ctas. Corrientes</button>
       <button type="button" class="nav-tab" data-tab="lista">Lista de Precios <span class="nav-cnt" id="b-cart">0</span></button>
-      <button type="button" class="nav-tab" data-tab="catalogo">Catálogo Visual</button>
     </nav>
 
     <div class="top-actions">
@@ -1525,8 +1316,8 @@ html.dark .p-price-now { color: var(--ok); }
           </select>
 
           <span style="display:inline-flex;align-items:center;gap:6px">
-            <span class="ctx-lbl">Extra %</span>
-            <input type="number" class="dto-input" id="l-extra" value="0" min="0" max="25" step="1">
+            <span class="ctx-lbl">Dto. extra %</span>
+            <input type="number" class="dto-input" id="l-extra" value="0" min="0" max="99" step="0.5">
           </span>
 
           <div class="iva-toggle" id="l-iva-seg">
@@ -1575,42 +1366,6 @@ html.dark .p-price-now { color: var(--ok); }
           <button type="button" class="btn-sm ghost-light" id="btn-wa-quote">Texto WhatsApp</button>
           <button type="button" class="btn-sm accent" id="btn-pdf-quote">Presupuesto PDF</button>
           <button type="button" class="btn-sm ghost-light" id="btn-xlsx-quote">Excel</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISTA 6: CATÁLOGO VISUAL CON FOTOS (PORTAL DE PEDIDOS PARA CLIENTES) -->
-    <section class="view" id="view-catalogo">
-      <div class="cat-scroll">
-        <div class="cat-hero">
-          <img src="img/hero_austral.jpg" alt="Catálogo comercial Distribuidora Austral">
-          <div class="cat-hero-in">
-            <div class="cat-hero-k">Ejemplo de portal de pedidos para clientes</div>
-            <h2>Catálogo Visual con Fotos de Producto</h2>
-            <p>Tus clientes ven tus artículos con fotos prolijas, precios actualizados y arman su pedido conectado al presupuesto por WhatsApp o imagen.</p>
-          </div>
-        </div>
-
-        <div class="preset-bar">
-          <div class="preset-tabs" id="cat-rubros"></div>
-          <span style="font-size:11.5px;color:var(--muted)" id="cat-cond-note">Condición aplicada: Mayorista (-8%) · Con IVA</span>
-        </div>
-
-        <div class="cat-grid" id="cat-grid"></div>
-      </div>
-
-      <div class="cart-bar">
-        <div class="cart-stats">
-          <div class="cart-stat"><span>Artículos</span><strong id="c2-items">0</strong></div>
-          <div class="cart-stat"><span>Bultos</span><strong id="c2-bultos">0</strong></div>
-          <div class="cart-stat hide-sm"><span>Ahorro dto.</span><strong id="c2-ahorro">$ 0</strong></div>
-          <div class="cart-stat hl"><span>Total pedido</span><strong id="c2-total">$ 0</strong></div>
-        </div>
-        <div class="cart-actions">
-          <button type="button" class="btn-sm solid" data-action="copy-img">Copiar imagen</button>
-          <button type="button" class="btn-sm ghost-light" data-action="wa-quote">Texto WhatsApp</button>
-          <button type="button" class="btn-sm accent" data-action="pdf-quote">Presupuesto PDF</button>
-          <button type="button" class="btn-sm ghost-light" data-action="clear-cart">Limpiar</button>
         </div>
       </div>
     </section>
@@ -1683,25 +1438,25 @@ const CLIENTES = [
 ];
 
 const PRODUCTOS = [
-  { cod: "ALM-01", nombre: "Aceite Girasol Austral 1,5L (Caja x12)", rubro: "Almacén", precioLista: 26400, stock: 145, reservado: 42, img: "img/prod_aceite.jpg" },
-  { cod: "ALM-02", nombre: "Arroz Largo Fino Pampeano 1kg (Pack x10)", rubro: "Almacén", precioLista: 14800, stock: 210, reservado: 65, img: "img/prod_arroz.jpg" },
+  { cod: "ALM-01", nombre: "Aceite Girasol Austral 1,5L (Caja x12)", rubro: "Almacén", precioLista: 26400, stock: 145, reservado: 42 },
+  { cod: "ALM-02", nombre: "Arroz Largo Fino Pampeano 1kg (Pack x10)", rubro: "Almacén", precioLista: 14800, stock: 210, reservado: 65 },
   { cod: "ALM-03", nombre: "Fideos Tallarín Trigo Oro 500g (Caja x20)", rubro: "Almacén", precioLista: 16200, stock: 180, reservado: 48 },
   { cod: "ALM-04", nombre: "Harina 000 Molino Sur 1kg (Pack x10)", rubro: "Almacén", precioLista: 9600, stock: 24, reservado: 32 },
   { cod: "ALM-05", nombre: "Azúcar Común Tipo A 1kg (Pack x10)", rubro: "Almacén", precioLista: 11200, stock: 190, reservado: 54 },
   { cod: "ALM-06", nombre: "Polenta Instantánea Dorada 500g (Pack x12)", rubro: "Almacén", precioLista: 10900, stock: 96, reservado: 18 },
-  { cod: "INF-01", nombre: "Yerba Mate Sierra Verde 500g (Pack x10)", rubro: "Infusiones", precioLista: 19800, stock: 132, reservado: 58, img: "img/prod_yerba.jpg" },
+  { cod: "INF-01", nombre: "Yerba Mate Sierra Verde 500g (Pack x10)", rubro: "Infusiones", precioLista: 19800, stock: 132, reservado: 58 },
   { cod: "INF-02", nombre: "Yerba Mate Sierra Verde 1kg (Pack x6)", rubro: "Infusiones", precioLista: 22900, stock: 18, reservado: 25 },
-  { cod: "INF-03", nombre: "Café Torrado Molido Clásico 250g (Caja x12)", rubro: "Infusiones", precioLista: 28500, stock: 74, reservado: 20, img: "img/prod_cafe.jpg" },
+  { cod: "INF-03", nombre: "Café Torrado Molido Clásico 250g (Caja x12)", rubro: "Infusiones", precioLista: 28500, stock: 74, reservado: 20 },
   { cod: "INF-04", nombre: "Té Negro en Saquitos 50u (Caja x12)", rubro: "Infusiones", precioLista: 15400, stock: 112, reservado: 14 },
   { cod: "BEB-01", nombre: "Agua Mineral Sin Gas 2L (Pack x6)", rubro: "Bebidas s/Alcohol", precioLista: 5900, stock: 340, reservado: 110 },
   { cod: "BEB-02", nombre: "Gaseosa Cola Sur 2,25L (Pack x6)", rubro: "Bebidas s/Alcohol", precioLista: 11400, stock: 220, reservado: 84 },
   { cod: "BEB-03", nombre: "Jugo Multifruta en Caja 1L (Caja x12)", rubro: "Bebidas s/Alcohol", precioLista: 14600, stock: 28, reservado: 30 },
   { cod: "BEB-04", nombre: "Soda Sifón Descartable 2L (Pack x6)", rubro: "Bebidas s/Alcohol", precioLista: 5400, stock: 165, reservado: 40 },
-  { cod: "CON-01", nombre: "Puré de Tomate Tetrabrik 520g (Caja x12)", rubro: "Conservas", precioLista: 9800, stock: 175, reservado: 62, img: "img/prod_tomate.jpg" },
+  { cod: "CON-01", nombre: "Puré de Tomate Tetrabrik 520g (Caja x12)", rubro: "Conservas", precioLista: 9800, stock: 175, reservado: 62 },
   { cod: "CON-02", nombre: "Arvejas Secas Remojadas 300g (Caja x24)", rubro: "Conservas", precioLista: 17900, stock: 94, reservado: 22 },
   { cod: "CON-03", nombre: "Duraznos en Mitades 820g (Caja x12)", rubro: "Conservas", precioLista: 24200, stock: 68, reservado: 16 },
   { cod: "CON-04", nombre: "Atún Desmenuzado al Natural 170g (Caja x24)", rubro: "Conservas", precioLista: 34800, stock: 52, reservado: 19 },
-  { cod: "LIM-01", nombre: "Detergente Concentrado Brisa 750ml (Caja x12)", rubro: "Limpieza", precioLista: 18400, stock: 128, reservado: 36, img: "img/prod_detergente.jpg" },
+  { cod: "LIM-01", nombre: "Detergente Concentrado Brisa 750ml (Caja x12)", rubro: "Limpieza", precioLista: 18400, stock: 128, reservado: 36 },
   { cod: "LIM-02", nombre: "Lavandina Común Pura 2L (Pack x6)", rubro: "Limpieza", precioLista: 8900, stock: 215, reservado: 70 },
   { cod: "LIM-03", nombre: "Jabón Líquido Ropa 3L (Caja x4)", rubro: "Limpieza", precioLista: 23600, stock: 14, reservado: 18 },
   { cod: "LIM-04", nombre: "Papel Higiénico Doble Hoja 4u (Fardo x12)", rubro: "Limpieza", precioLista: 27100, stock: 104, reservado: 44 },
@@ -1736,7 +1491,6 @@ const state = {
   extraDto: 0,
   conIva: true,
   rubro: "ALL",
-  catRubro: "ALL",
   listaSearch: "",
   cart: {}
 };
@@ -1866,7 +1620,7 @@ function initControls() {
       state.tab = btn.dataset.tab;
       document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b === btn));
       document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + state.tab));
-      document.getElementById("board-ctx").style.display = (state.tab === "lista" || state.tab === "catalogo") ? "none" : "flex";
+      document.getElementById("board-ctx").style.display = state.tab === "lista" ? "none" : "flex";
       renderAll();
     });
   });
@@ -1904,7 +1658,7 @@ function initControls() {
   });
 
   document.getElementById("l-cond").addEventListener("change", (e) => { state.condDto = Number(e.target.value) || 0; renderLista(); });
-  document.getElementById("l-extra").addEventListener("input", (e) => { state.extraDto = Math.max(0, Math.min(25, Number(e.target.value) || 0)); renderLista(); });
+  document.getElementById("l-extra").addEventListener("input", (e) => { state.extraDto = Math.max(0, Math.min(99, Number(e.target.value) || 0)); renderLista(); });
   document.getElementById("l-iva-seg").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-iva]");
     if (!btn) return;
@@ -2153,10 +1907,9 @@ function renderLista() {
   document.getElementById("l-tbody").innerHTML = rows.map((p) => {
     const pr = getNetPrice(p);
     const q = state.cart[p.cod] || 0;
-    const thumb = p.img ? `<img class="prod-thumb" src="${p.img}" alt="">` : "";
     return `<tr>
       <td class="hide-sm" style="color:var(--muted)">${p.cod}</td>
-      <td class="wrap-cell"><div class="prod-cell-flex">${thumb}<div><span class="cell-main">${p.nombre}</span><span class="cell-sub">${p.rubro} · Disponible: ${Math.max(0, p.stock - p.reservado)} bultos</span></div></div></td>
+      <td class="wrap-cell"><span class="cell-main">${p.nombre}</span><span class="cell-sub">${p.rubro} · Disponible: ${Math.max(0, p.stock - p.reservado)} bultos</span></td>
       <td class="hide-sm" style="color:var(--ink-2)">${p.rubro}</td>
       <td class="num hide-sm" style="color:var(--muted)">${fmtARS(pr.base)}</td>
       <td class="ctr hide-sm">${pr.totalDtoPct > 0.05 ? `<span class="dto-txt">-${pr.totalDtoPct.toFixed(1).replace(".0","")}%</span>` : "—"}</td>
@@ -2172,49 +1925,6 @@ function renderLista() {
   }).join("");
 
   updateCartSummary();
-  renderCatalogo();
-}
-
-function renderCatalogo() {
-  const withImg = PRODUCTOS.filter((p) => p.img);
-  const rubros = ["ALL", ...new Set(withImg.map((p) => p.rubro))];
-  document.getElementById("cat-rubros").innerHTML = rubros.map((r) => {
-    const n = r === "ALL" ? withImg.length : withImg.filter((p) => p.rubro === r).length;
-    return `<button type="button" class="preset-btn ${state.catRubro === r ? "active" : ""}" data-cr="${r}">${r === "ALL" ? "Todos" : r} <span class="cnt">${n}</span></button>`;
-  }).join("");
-
-  const condEl = document.getElementById("l-cond");
-  const condLbl = condEl ? condEl.options[condEl.selectedIndex].text : "";
-  document.getElementById("cat-cond-note").textContent = `${condLbl} · ${state.conIva ? "Con IVA (21%)" : "Sin IVA"}`;
-
-  const shown = state.catRubro === "ALL" ? withImg : withImg.filter((p) => p.rubro === state.catRubro);
-  document.getElementById("cat-grid").innerHTML = shown.map((p) => {
-    const pr = getNetPrice(p);
-    const q = state.cart[p.cod] || 0;
-    const libre = Math.max(0, p.stock - p.reservado);
-    return `<article class="p-card ${q > 0 ? "in-cart" : ""}">
-      <div class="p-img-box">
-        <img src="${p.img}" alt="${p.nombre}" loading="lazy">
-        <span class="p-rubro-tag">${p.rubro}</span>
-        ${pr.totalDtoPct > 0.05 ? `<span class="p-dto-tag">-${pr.totalDtoPct.toFixed(1).replace(".0","")}%</span>` : ""}
-      </div>
-      <div class="p-body">
-        <div class="p-name">${p.nombre}</div>
-        <div class="p-meta">${p.cod} · Stock disponible: ${libre} bultos</div>
-        <div class="p-foot">
-          <div>
-            ${pr.totalDtoPct > 0.05 ? `<span class="p-price-old">${fmtARS(pr.base)}</span>` : ""}
-            <span class="p-price-now">${fmtARS(pr.final)}</span>
-          </div>
-          <div class="qty-ctrl">
-            <button type="button" class="qty-btn" data-qdec="${p.cod}">−</button>
-            <input type="number" class="qty-val" data-qinp="${p.cod}" value="${q}" min="0" max="999">
-            <button type="button" class="qty-btn" data-qinc="${p.cod}">+</button>
-          </div>
-        </div>
-      </div>
-    </article>`;
-  }).join("");
 }
 
 function getCartItems() {
@@ -2232,14 +1942,10 @@ function updateCartSummary() {
   const totFinal = items.reduce((s, i) => s + i.subFinal, 0);
 
   document.getElementById("b-cart").textContent = bultos;
-  ["c", "c2"].forEach((pre) => {
-    const iEl = document.getElementById(pre + "-items");
-    if (!iEl) return;
-    iEl.textContent = items.length;
-    document.getElementById(pre + "-bultos").textContent = bultos;
-    document.getElementById(pre + "-ahorro").textContent = fmtARS(totBase - totFinal);
-    document.getElementById(pre + "-total").textContent = fmtARS(totFinal);
-  });
+  document.getElementById("c-items").textContent = items.length;
+  document.getElementById("c-bultos").textContent = bultos;
+  document.getElementById("c-ahorro").textContent = fmtARS(totBase - totFinal);
+  document.getElementById("c-total").textContent = fmtARS(totFinal);
 }
 
 // =========================================================================
@@ -2329,19 +2035,6 @@ document.addEventListener("click", (e) => {
 
   const sf = e.target.closest("[data-sf]");
   if (sf) { state.stkFilter = sf.dataset.sf; renderStock(); return; }
-
-  const cr = e.target.closest("[data-cr]");
-  if (cr) { state.catRubro = cr.dataset.cr; renderCatalogo(); return; }
-
-  const act = e.target.closest("[data-action]");
-  if (act) {
-    const a = act.dataset.action;
-    if (a === "copy-img") copyQuoteAsImage();
-    else if (a === "wa-quote") document.getElementById("btn-wa-quote").click();
-    else if (a === "pdf-quote") document.getElementById("btn-pdf-quote").click();
-    else if (a === "clear-cart") document.getElementById("l-clear").click();
-    return;
-  }
 
   const cliRow = e.target.closest("tr[data-cli]");
   if (cliRow) { openClienteDrawer(cliRow.dataset.cli); return; }
