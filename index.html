@@ -819,18 +819,28 @@ table.dt tfoot td {
   font-family: inherit; font-size: 12px; font-weight: 700;
 }
 
-.iva-toggle {
-  display: inline-flex;
-  border: 1px solid var(--border-strong);
+.promo-btn {
+  appearance: none;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--forest-bd);
   border-radius: 5px;
-  overflow: hidden;
+  background: var(--forest-soft);
+  color: var(--forest);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
 }
-.iva-btn {
-  appearance: none; border: none; background: var(--surface-2); color: var(--ink-2);
-  font-family: inherit; font-size: 11.5px; font-weight: 600;
-  padding: 5px 10px; cursor: pointer;
+.promo-btn.active { background: var(--forest); color: #ffffff; border-color: var(--forest); }
+.wa-textarea {
+  width: 100%; min-height: 110px; padding: 10px 12px;
+  border: 1px solid var(--border-strong); border-radius: 5px;
+  background: #faf8f3; color: #1a1f1d; font-family: inherit; font-size: 13px; resize: vertical;
 }
-.iva-btn.active { background: var(--forest); color: #ffffff; }
+.stk-warn { color: var(--err); font-weight: 700; }
+.stk-ok { color: var(--ok); font-weight: 600; }
 
 .qty-ctrl { display: inline-flex; align-items: center; gap: 3px; justify-content: center; }
 .qty-btn {
@@ -1059,8 +1069,8 @@ table.dt tfoot td {
       </p>
 
       <ul class="gate-points">
-        <li><strong>Seguimiento comercial:</strong> ventas vs. objetivos, pedidos en curso, stock disponible y cuentas corrientes con detalle por cliente.</li>
-        <li><strong>Lista web y cotizador:</strong> cálculo con y sin IVA, los descuentos que quieras aplicar, presupuesto en imagen o PDF limpio y envío por WhatsApp.</li>
+        <li><strong>Tablero de gestión en vivo:</strong> ventas vs. objetivos, pedidos en curso, stock disponible y cuentas corrientes con detalle por cliente.</li>
+        <li><strong>Lista web y cotizador avanzado:</strong> descuentos combinables por cliente, rubro y condición financiera, carga rápida desde WhatsApp, control de stock y presupuesto en imagen, PDF o formato para sistema.</li>
         <li><strong>Datos cifrados y a medida:</strong> tu información real queda cifrada (nadie puede leer un dato sin contraseña) y se arma sobre las reglas y el estilo propio de tu empresa.</li>
       </ul>
 
@@ -1307,30 +1317,36 @@ table.dt tfoot td {
     <section class="view" id="view-lista">
       <div class="lista-controls">
         <div class="lista-grp">
-          <span class="ctx-lbl">Condición</span>
+          <span class="ctx-lbl">Cliente</span>
           <select class="sel-input" id="l-cond">
-            <option value="0">Lista General (0%)</option>
-            <option value="5">Cliente Habitual (-5%)</option>
-            <option value="8" selected>Mayorista (-8%)</option>
-            <option value="10">Distribuidor Clave (-10%)</option>
+            <option value="0">General (0%)</option>
+            <option value="3">Habitual (-3%)</option>
+            <option value="6" selected>Mayorista (-6%)</option>
+            <option value="10">Clave (-10%)</option>
           </select>
 
-          <span style="display:inline-flex;align-items:center;gap:6px">
-            <span class="ctx-lbl">Dto. extra %</span>
-            <input type="number" class="dto-input" id="l-extra" value="0" min="0" max="99" step="0.5">
-          </span>
+          <span class="ctx-lbl">Financiero</span>
+          <select class="sel-input" id="l-fin">
+            <option value="5" selected>Anticipado (-5%)</option>
+            <option value="3">7 días (-3%)</option>
+            <option value="1">14 días (-1%)</option>
+            <option value="0">Neto (0%)</option>
+          </select>
 
-          <div class="iva-toggle" id="l-iva-seg">
-            <button type="button" class="iva-btn active" data-iva="1">Con IVA (21%)</button>
-            <button type="button" class="iva-btn" data-iva="0">Sin IVA</button>
-          </div>
+          <button type="button" class="promo-btn active" id="l-promo" title="Aplica -5% adicional en rubros en promoción (Almacén e Infusiones)">Promo Rubro (-5%)</button>
+
+          <span style="display:inline-flex;align-items:center;gap:5px">
+            <span class="ctx-lbl">Extra %</span>
+            <input type="number" class="dto-input" id="l-extra" value="0" min="0" max="50" step="0.5">
+          </span>
         </div>
 
         <div class="lista-grp">
           <select class="sel-input" id="l-rubro">
             <option value="ALL">Todos los rubros</option>
           </select>
-          <input type="search" class="search-input" id="l-search" placeholder="Buscar artículo o código..." style="width:185px">
+          <input type="search" class="search-input" id="l-search" placeholder="Buscar artículo o código..." style="width:165px">
+          <button type="button" class="btn-sm accent" id="btn-wa-in">Pegar WhatsApp</button>
           <button type="button" class="btn-sm" id="l-clear">Limpiar</button>
         </div>
       </div>
@@ -1344,8 +1360,8 @@ table.dt tfoot td {
                 <th style="width:35%">Producto</th>
                 <th class="hide-sm" style="width:11%">Rubro</th>
                 <th class="num hide-sm" style="width:11%">Lista</th>
-                <th class="ctr hide-sm" style="width:7%">Dto.</th>
-                <th class="num" style="width:13%">Precio final</th>
+                <th class="ctr hide-sm" style="width:8%">Dto.</th>
+                <th class="num" style="width:12%">Precio final</th>
                 <th class="ctr" style="width:14%">Cantidad</th>
               </tr>
             </thead>
@@ -1365,6 +1381,7 @@ table.dt tfoot td {
           <button type="button" class="btn-sm solid" id="btn-img-quote">Copiar imagen</button>
           <button type="button" class="btn-sm ghost-light" id="btn-wa-quote">Texto WhatsApp</button>
           <button type="button" class="btn-sm accent" id="btn-pdf-quote">Presupuesto PDF</button>
+          <button type="button" class="btn-sm ghost-light hide-sm" id="btn-erp-copy" title="Copia Cantidad, Código y Dto% para pegar con Ctrl+V en tu ERP o Excel">Copiar p/ sistema</button>
           <button type="button" class="btn-sm ghost-light" id="btn-xlsx-quote">Excel</button>
         </div>
       </div>
@@ -1384,6 +1401,26 @@ table.dt tfoot td {
   </div>
   <div class="drawer-body" id="d-body"></div>
 </aside>
+
+<!-- MODAL IMPORTAR PEDIDO DESDE WHATSAPP -->
+<div class="modal-bg" id="wa-in-modal">
+  <div class="modal-box" style="max-width:560px">
+    <div class="modal-bar">
+      <strong>Importar pedido desde WhatsApp</strong>
+      <button type="button" class="btn-sm ghost-light" id="wa-in-close">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 10px 0;font-size:12.5px;color:#414b47">
+        Pegá el mensaje tal cual lo manda el cliente (una línea por producto con cantidad y descripción). El sistema identifica cada artículo y arma el presupuesto automáticamente.
+      </p>
+      <textarea class="wa-textarea" id="wa-in-txt" placeholder="Ej:&#10;3 aceite girasol&#10;5 yerba 500&#10;2 arroz largo fino&#10;4 detergente brisa"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button type="button" class="btn-sm" id="wa-in-demo">Cargar ejemplo</button>
+        <button type="button" class="btn-sm accent" id="wa-in-apply">Procesar y cargar al pedido</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL PRESUPUESTO PDF -->
 <div class="modal-bg" id="quote-modal">
@@ -1487,9 +1524,10 @@ const state = {
   stkFilter: "ALL",
   sortCol: "facturado",
   sortDir: -1,
-  condDto: 8,
+  condDto: 6,
+  finDto: 5,
+  promoRubro: true,
   extraDto: 0,
-  conIva: true,
   rubro: "ALL",
   listaSearch: "",
   cart: {}
@@ -1664,19 +1702,20 @@ function initControls() {
   });
 
   document.getElementById("l-cond").addEventListener("change", (e) => { state.condDto = Number(e.target.value) || 0; renderLista(); });
-  document.getElementById("l-extra").addEventListener("input", (e) => { state.extraDto = Math.max(0, Math.min(99, Number(e.target.value) || 0)); renderLista(); });
-  document.getElementById("l-iva-seg").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-iva]");
-    if (!btn) return;
-    state.conIva = btn.dataset.iva === "1";
-    document.querySelectorAll("#l-iva-seg .iva-btn").forEach((b) => b.classList.toggle("active", b === btn));
+  document.getElementById("l-fin").addEventListener("change", (e) => { state.finDto = Number(e.target.value) || 0; renderLista(); });
+  document.getElementById("l-promo").addEventListener("click", (e) => {
+    state.promoRubro = !state.promoRubro;
+    e.currentTarget.classList.toggle("active", state.promoRubro);
     renderLista();
   });
+  document.getElementById("l-extra").addEventListener("input", (e) => { state.extraDto = Math.max(0, Math.min(50, Number(e.target.value) || 0)); renderLista(); });
   rSel.addEventListener("change", (e) => { state.rubro = e.target.value; renderLista(); });
   document.getElementById("l-search").addEventListener("input", (e) => { state.listaSearch = e.target.value.trim().toLowerCase(); renderLista(); });
   document.getElementById("l-clear").addEventListener("click", () => {
-    state.condDto = 0; state.extraDto = 0; state.rubro = "ALL"; state.listaSearch = ""; state.cart = {};
+    state.condDto = 0; state.finDto = 0; state.promoRubro = false; state.extraDto = 0; state.rubro = "ALL"; state.listaSearch = ""; state.cart = {};
     document.getElementById("l-cond").value = "0";
+    document.getElementById("l-fin").value = "0";
+    document.getElementById("l-promo").classList.remove("active");
     document.getElementById("l-extra").value = "0";
     document.getElementById("l-rubro").value = "ALL";
     document.getElementById("l-search").value = "";
@@ -1895,12 +1934,26 @@ function renderCC() {
 }
 
 // =========================================================================
-// LISTA DE PRECIOS INTERACTIVA
+// LISTA DE PRECIOS INTERACTIVA (DESCUENTOS EN CASCADA + STOCK EN VIVO)
 // =========================================================================
+const PROMO_RUBROS = new Set(["Almacén", "Infusiones"]);
+
+function getCondSummary() {
+  const parts = [];
+  const condEl = document.getElementById("l-cond");
+  if (state.condDto > 0 && condEl) parts.push("Cliente: " + condEl.options[condEl.selectedIndex].text);
+  const finEl = document.getElementById("l-fin");
+  if (state.finDto > 0 && finEl) parts.push("Pago " + finEl.options[finEl.selectedIndex].text);
+  if (state.promoRubro) parts.push("Promo Rubro -5%");
+  if (state.extraDto > 0) parts.push(`Extra -${state.extraDto}%`);
+  return parts.length ? parts.join(" · ") : "Precio de lista vigente";
+}
+
 function getNetPrice(prod) {
-  const base = prod.precioLista * (state.conIva ? 1.21 : 1);
-  const dtoFactor = (1 - state.condDto / 100) * (1 - state.extraDto / 100);
-  return { base, final: base * dtoFactor, totalDtoPct: (1 - dtoFactor) * 100 };
+  const base = prod.precioLista;
+  const rubDto = (state.promoRubro && PROMO_RUBROS.has(prod.rubro)) ? 5 : 0;
+  const dtoFactor = (1 - state.condDto / 100) * (1 - state.finDto / 100) * (1 - rubDto / 100) * (1 - state.extraDto / 100);
+  return { base, final: base * dtoFactor, totalDtoPct: (1 - dtoFactor) * 100, rubDto };
 }
 
 function renderLista() {
@@ -1913,9 +1966,16 @@ function renderLista() {
   document.getElementById("l-tbody").innerHTML = rows.map((p) => {
     const pr = getNetPrice(p);
     const q = state.cart[p.cod] || 0;
+    const libre = Math.max(0, p.stock - p.reservado);
+    let stkMeta = `Stock libre: ${libre} bultos`;
+    if (q > 0 && q > libre) {
+      stkMeta = `<span class="stk-warn">Stock libre: ${libre} · faltan ${q - libre} bultos</span>`;
+    } else if (q > 0) {
+      stkMeta = `<span class="stk-ok">Stock OK · quedan ${libre - q} bultos</span>`;
+    }
     return `<tr>
       <td class="hide-sm" style="color:var(--muted)">${p.cod}</td>
-      <td class="wrap-cell"><span class="cell-main">${p.nombre}</span><span class="cell-sub">${p.rubro} · Disponible: ${Math.max(0, p.stock - p.reservado)} bultos</span></td>
+      <td class="wrap-cell"><span class="cell-main">${p.nombre}</span><span class="cell-sub">${p.rubro} · ${stkMeta}</span></td>
       <td class="hide-sm" style="color:var(--ink-2)">${p.rubro}</td>
       <td class="num hide-sm" style="color:var(--muted)">${fmtARS(pr.base)}</td>
       <td class="ctr hide-sm">${pr.totalDtoPct > 0.05 ? `<span class="dto-txt">-${pr.totalDtoPct.toFixed(1).replace(".0","")}%</span>` : "—"}</td>
@@ -2060,14 +2120,60 @@ document.addEventListener("change", (e) => {
   if (inp) { state.cart[inp.dataset.qinp] = Math.max(0, Math.min(999, parseInt(inp.value, 10) || 0)); renderLista(); }
 });
 
+// Importar pedido desde mensaje de WhatsApp
+function normTxt(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+document.getElementById("btn-wa-in").addEventListener("click", () => {
+  document.getElementById("wa-in-modal").classList.add("open");
+});
+document.getElementById("wa-in-close").addEventListener("click", () => {
+  document.getElementById("wa-in-modal").classList.remove("open");
+});
+document.getElementById("wa-in-demo").addEventListener("click", () => {
+  document.getElementById("wa-in-txt").value = "3 aceite girasol\n5 yerba 500\n2 arroz largo fino\n4 detergente brisa";
+});
+document.getElementById("wa-in-apply").addEventListener("click", () => {
+  const lines = document.getElementById("wa-in-txt").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  let matched = 0;
+  lines.forEach((line) => {
+    const m = line.match(/(\d+)\s*[xX]?\s*(.+)/);
+    if (!m) return;
+    const qty = Math.max(1, Math.min(999, parseInt(m[1], 10)));
+    const tokens = normTxt(m[2]).split(/\s+/).filter((t) => t.length >= 2);
+    let best = null, bestScore = 0;
+    PRODUCTOS.forEach((p) => {
+      const hay = normTxt(p.nombre + " " + p.cod + " " + p.rubro);
+      const score = tokens.reduce((s, t) => s + (hay.includes(t) ? 1 : 0), 0);
+      if (score > bestScore) { bestScore = score; best = p; }
+    });
+    if (best && bestScore > 0) {
+      state.cart[best.cod] = (state.cart[best.cod] || 0) + qty;
+      matched++;
+    }
+  });
+  document.getElementById("wa-in-modal").classList.remove("open");
+  renderLista();
+  showToast(matched ? `Se cargaron ${matched} artículos desde WhatsApp.` : "No se reconocieron productos en el texto.");
+});
+
+// Copiar tabla tabulada para pegar en ERP / Excel
+document.getElementById("btn-erp-copy").addEventListener("click", () => {
+  const items = getCartItems();
+  if (!items.length) { showToast("Agregá al menos 1 producto para copiar al sistema."); return; }
+  const tsv = items.map((i) => `${i.qty}\t${i.cod}\t${i.totalDtoPct.toFixed(1).replace(".0","")}`).join("\n");
+  if (navigator.clipboard) navigator.clipboard.writeText(tsv).catch(() => {});
+  showToast(`Copiado (${items.length} filas) en formato Cantidad · Código · Dto% para pegar con Ctrl+V.`);
+});
+
 document.getElementById("btn-wa-quote").addEventListener("click", () => {
   const items = getCartItems();
   if (!items.length) { showToast("Agregá al menos 1 producto para armar el presupuesto."); return; }
-  const ivaLbl = state.conIva ? "con IVA" : "sin IVA";
+  const condLbl = getCondSummary();
   const tot = items.reduce((s, i) => s + i.subFinal, 0);
   const txt = [
     `*Presupuesto — Distribuidora Austral (Demo)*`,
-    `Precios ${ivaLbl}:`,
+    `Condición: ${condLbl}`,
     ...items.map((i) => `• ${i.qty}x ${i.nombre} — ${fmtARS(i.final)} c/u (${fmtARS(i.subFinal)})`),
     ``,
     `*Total estimado: ${fmtARS(tot)}*`
@@ -2083,13 +2189,13 @@ document.getElementById("btn-pdf-quote").addEventListener("click", () => {
   const hasDto = items.some((i) => i.totalDtoPct > 0.05);
   const tot = items.reduce((s, i) => s + i.subFinal, 0);
   const bultos = items.reduce((s, i) => s + i.qty, 0);
-  const ivaLbl = state.conIva ? "Precios finales con IVA (21%)" : "Precios netos sin IVA";
+  const condLbl = getCondSummary();
 
   document.getElementById("q-body").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid #1a1b1c;padding-bottom:10px;">
       <div>
         <div style="font-family:Newsreader,Georgia,serif;font-size:21px;font-weight:600;color:#1a1b1c">Distribuidora Austral</div>
-        <div style="font-size:12px;color:#75777a">Presupuesto comercial · ${ivaLbl}</div>
+        <div style="font-size:12px;color:#75777a">Presupuesto comercial · ${condLbl}</div>
       </div>
       <div style="text-align:right;font-size:12px;color:#46484b">
         <strong>Fecha:</strong> ${new Date().toLocaleDateString("es-AR")}<br>
@@ -2163,10 +2269,10 @@ function renderQuoteCanvas(items) {
   ctx.font = "600 24px Georgia, serif";
   ctx.fillText("Distribuidora Austral", padX, 58);
 
-  const ivaLbl = state.conIva ? "Precios finales con IVA (21%)" : "Precios netos sin IVA";
+  const condLbl = getCondSummary();
   ctx.fillStyle = "#767168";
-  ctx.font = "500 13px Inter, Segoe UI, sans-serif";
-  ctx.fillText("Presupuesto comercial  ·  " + ivaLbl, padX, 80);
+  ctx.font = "500 12.5px Inter, Segoe UI, sans-serif";
+  ctx.fillText(condLbl, padX, 80);
 
   const fechaStr = "Fecha: " + new Date().toLocaleDateString("es-AR");
   ctx.textAlign = "right";
