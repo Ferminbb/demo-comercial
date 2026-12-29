@@ -333,93 +333,164 @@ html, body {
 /* ==================== APP PRINCIPAL (VERDE BOSQUE + MARFIL + ACENTOS CÁLIDOS) ==================== */
 .app {
   display: none;
-  flex-direction: column;
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-rows: 100vh;
   height: 100vh;
   overflow: hidden;
+  transition: grid-template-columns 0.18s ease;
 }
-.app.active { display: flex; }
+.app.active { display: grid; }
+body.rail-pinned .app { grid-template-columns: 214px minmax(0, 1fr); }
 
+/* ==================== MENÚ LATERAL IZQUIERDO FLOTANTE (FOREST & GOLD) ==================== */
 .topbar {
-  background: linear-gradient(100deg, #173e2f 0%, #1f533f 100%);
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  height: 100vh;
+  background: linear-gradient(180deg, #133528 0%, #1c4a38 55%, #112d22 100%);
   color: #ffffff;
-  border-bottom: 2.5px solid var(--gold);
-  padding: 6px 18px;
-  min-height: 50px;
+  border-right: 1px solid rgba(216, 181, 124, 0.24);
+  padding: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-shrink: 0;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  z-index: 30;
+  transition: width 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease;
 }
+.topbar::-webkit-scrollbar { display: none; }
+body.rail-expanded .topbar {
+  width: 214px;
+  box-shadow: 10px 0 28px rgba(14, 38, 28, 0.30);
+}
+body.rail-pinned .topbar { box-shadow: none; }
 
 .brand {
+  height: 50px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: center;
+  gap: 10px;
   flex-shrink: 0;
 }
-
+body.rail-expanded .brand { justify-content: flex-start; padding: 0 13px; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 7px;
+  background: rgba(216, 181, 124, 0.16);
+  border: 1px solid rgba(216, 181, 124, 0.45);
+  color: var(--gold);
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 14px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.brand-text-wrap { display: none; min-width: 0; }
+body.rail-expanded .brand-text-wrap { display: block; }
 .brand-name {
   font-family: 'Newsreader', Georgia, serif;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   color: #ffffff;
   white-space: nowrap;
+  line-height: 1.1;
 }
-
-.brand-tag {
+.brand-sub {
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--gold);
-  background: rgba(216, 181, 124, 0.14);
-  border: 1px solid rgba(216, 181, 124, 0.38);
-  padding: 2px 7px;
-  border-radius: 3px;
+  margin-top: 2px;
 }
+
+.rail-tog-wrap {
+  padding: 10px 8px 6px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#btn-rail-expand {
+  appearance: none;
+  border: 1px solid #ebd2a6;
+  background: #d8b57c;
+  color: #133528;
+  width: 40px; height: 32px;
+  border-radius: 7px;
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+  transition: background 0.14s, transform 0.14s, box-shadow 0.14s;
+}
+#btn-rail-expand:hover { background: #e8cc9c; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.34); }
+#btn-rail-expand .rail-tog-lbl { display: none; white-space: nowrap; }
+body.rail-expanded #btn-rail-expand { width: 100%; justify-content: space-between; padding: 0 11px; }
+body.rail-expanded #btn-rail-expand .rail-tog-lbl { display: inline; }
+body.rail-pinned #btn-rail-expand { background: #ffffff; border-color: #ebd2a6; color: #133528; }
+body.rail-pinned #btn-rail-expand:hover { background: #e8cc9c; }
+body.rail-pinned #btn-rail-expand svg { transform: rotate(180deg); }
 
 .nav-tabs {
   display: flex;
-  align-items: center;
-  gap: 3px;
-  background: rgba(0, 0, 0, 0.2);
-  padding: 3px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  background: transparent;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  flex-shrink: 0;
 }
-.nav-tabs::-webkit-scrollbar { display: none; }
 
 .nav-tab {
+  position: relative;
   appearance: none;
   border: none;
   background: transparent;
   color: rgba(255, 255, 255, 0.84);
   font-family: inherit;
-  font-size: 12.2px;
-  font-weight: 500;
-  padding: 6px 11px;
-  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  width: 100%;
+  height: 38px;
+  padding: 0;
+  border-radius: 7px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 0;
   white-space: nowrap;
   transition: background 0.14s, color 0.14s;
 }
-
-.nav-tab:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
-
+body.rail-expanded .nav-tab {
+  justify-content: flex-start;
+  padding: 0 10px;
+  gap: 9px;
+}
+.nav-tab svg { width: 17px; height: 17px; flex-shrink: 0; }
+.nav-tab .nav-lbl { display: none; white-space: nowrap; }
+body.rail-expanded .nav-tab .nav-lbl { display: inline; }
+.nav-tab:hover { background: rgba(255, 255, 255, 0.13); color: #ffffff; }
 .nav-tab.active {
   background: #faf8f3;
-  color: #173e2f;
+  color: #133528;
   font-weight: 700;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
 }
 
 .nav-cnt {
+  display: none;
   font-size: 10.5px;
   font-weight: 700;
   padding: 1px 6px;
@@ -428,56 +499,154 @@ html, body {
   color: #ffffff;
   font-variant-numeric: tabular-nums;
 }
-.nav-tab.active .nav-cnt { background: #e3efe9; color: #173e2f; }
+body.rail-expanded .nav-cnt { display: inline-flex; margin-left: auto; }
+body.rail-expanded .nav-cnt.nav-cnt-attn { background: rgba(216, 181, 124, 0.24); color: var(--gold); }
+body.rail-expanded .nav-tab.active .nav-cnt { background: #e3efe9; color: #133528; }
+body:not(.rail-expanded) .nav-tab .nav-cnt.nav-cnt-attn {
+  display: block; position: absolute; top: 4px; right: 4px;
+  font-size: 9px; line-height: 1; padding: 2px 4px;
+  background: var(--gold); color: #133528; font-weight: 800;
+}
+body:not(.rail-expanded) .nav-tab.active .nav-cnt.nav-cnt-attn {
+  background: #133528; color: #ffffff;
+}
 
 .top-actions {
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 10px 8px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-shrink: 0;
 }
+body.rail-expanded .top-actions { align-items: stretch; padding: 10px; }
 
 .user-lbl {
-  font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.82);
-  padding-right: 7px;
-  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  display: none;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.80);
+  background: rgba(0, 0, 0, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 4px 8px;
+  border-radius: 6px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
+body.rail-expanded .user-lbl { display: block; }
+
+.rail-wa-btn {
+  width: 36px; height: 34px; padding: 0;
+  border-radius: 7px;
+  border: 1px solid rgba(216, 181, 124, 0.42);
+  background: rgba(216, 181, 124, 0.16);
+  color: var(--gold);
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background 0.14s;
+}
+.rail-wa-btn:hover { background: rgba(216, 181, 124, 0.28); color: #fff; }
+.rail-wa-btn span { display: none; }
+body.rail-expanded .rail-wa-btn { width: 100%; }
+body.rail-expanded .rail-wa-btn span { display: inline; }
+
+.rail-util-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+body.rail-expanded .rail-util-row { flex-direction: row; justify-content: space-between; }
 
 .t-btn {
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  height: 29px;
-  padding: 0 10px;
-  border-radius: 4px;
+  width: 36px; height: 34px;
+  padding: 0;
+  border-radius: 7px;
   font-family: inherit;
   font-size: 11.5px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
+  transition: background 0.14s, border-color 0.14s;
 }
-.t-btn:hover { background: rgba(255, 255, 255, 0.18); }
-.t-btn.subtle { border-color: transparent; background: transparent; color: rgba(255, 255, 255, 0.85); }
-.t-btn.subtle:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+.t-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(216, 181, 124, 0.5); }
+.t-btn.subtle { border-color: rgba(255, 255, 255, 0.20); background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.9); }
+.t-btn.subtle:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
 
-/* SUB-BARRA DE FILTROS EN LINEN CÁLIDO */
+.workspace-col {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* BARRA SUPERIOR DE COMANDOS Y FILTROS */
 .context-bar {
-  background: var(--surface-2);
+  min-height: 50px;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 7px 18px;
+  padding: 6px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
   flex-shrink: 0;
+}
+.cmd-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+#btn-mob-rail {
+  display: none;
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--forest);
+  width: 34px; height: 34px;
+  border-radius: 6px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.cmd-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--forest);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  margin: 0;
+}
+html.dark .cmd-title { color: var(--gold); }
+.board-ctx-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
 }
 
 .ctx-left, .ctx-right {
@@ -999,18 +1168,34 @@ table.dt tfoot td {
   .gate-main { grid-template-columns: 1fr; gap: 28px; padding: 24px 18px 32px 18px; }
   .gate-copy h1 { font-size: 28px; }
   .metrics-strip { grid-template-columns: 1fr 1fr; }
-  .user-lbl, .hide-md { display: none !important; }
+  .hide-md { display: none !important; }
+  .app, body.rail-pinned .app { grid-template-columns: 1fr; height: auto; min-height: 100vh; overflow: visible; }
+  .topbar, body.rail-expanded .topbar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 228px;
+    transform: translateX(-100%); transition: transform 0.2s ease;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.35);
+    z-index: 45;
+  }
+  body.mob-rail-open .topbar { transform: translateX(0); }
+  .brand { justify-content: flex-start; padding: 0 14px; }
+  .brand-text-wrap, .nav-tab .nav-lbl, .user-lbl, .rail-wa-btn span { display: inline-block !important; }
+  .rail-tog-wrap { display: none; }
+  .nav-tab { justify-content: flex-start; padding: 0 12px; gap: 10px; }
+  .nav-cnt { display: inline-flex !important; position: static !important; margin-left: auto; background: rgba(255,255,255,0.16) !important; color: #fff !important; padding: 1px 6px !important; font-size: 11px !important; }
+  .nav-tab.active .nav-cnt { background: #e3efe9 !important; color: #133528 !important; }
+  .top-actions { align-items: stretch; padding: 10px; }
+  .rail-util-row { flex-direction: row; justify-content: space-between; }
+  .rail-wa-btn { width: 100% !important; }
+  .workspace-col { grid-column: 1; height: auto; min-height: 100vh; overflow: visible; }
+  #btn-mob-rail { display: inline-flex; }
 }
 
 @media (max-width: 640px) {
-  .app { height: auto; min-height: 100vh; overflow: visible; }
   .main { overflow: visible; padding: 10px 10px 16px 10px; }
   .view { overflow: visible; }
   .table-card { overflow: visible; }
   .table-scroll { overflow-y: visible; }
-  .topbar { flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
-  .nav-tabs { order: 3; width: 100%; }
-  .context-bar { padding: 8px 10px; }
+  .context-bar { padding: 8px 10px; gap: 8px; }
   .ctx-left, .ctx-right { width: 100%; }
   .search-input { width: 100%; }
   .hide-sm { display: none !important; }
@@ -1134,35 +1319,83 @@ table.dt tfoot td {
 <div class="app" id="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-name">Distribuidora Austral</div>
-      <span class="brand-tag">Demo</span>
+      <div class="brand-mark">DA</div>
+      <div class="brand-text-wrap">
+        <div class="brand-name">Distribuidora Austral</div>
+        <div class="brand-sub">Demo interactiva</div>
+      </div>
+    </div>
+
+    <div class="rail-tog-wrap">
+      <button type="button" id="btn-rail-expand" title="Fijar o soltar menú lateral (al pasar el mouse se despliega solo)" aria-label="Fijar o soltar menú lateral">
+        <span class="rail-tog-lbl">Fijar menú</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+      </button>
     </div>
 
     <nav class="nav-tabs" aria-label="Vistas del tablero">
-      <button type="button" class="nav-tab active" data-tab="ventas">Ventas y Objetivos</button>
-      <button type="button" class="nav-tab" data-tab="pedidos">Pedidos <span class="nav-cnt" id="b-ped">0</span></button>
-      <button type="button" class="nav-tab" data-tab="stock">Stock <span class="nav-cnt" id="b-stk">0</span></button>
-      <button type="button" class="nav-tab" data-tab="cc">Ctas. Corrientes</button>
-      <button type="button" class="nav-tab" data-tab="lista">Lista de Precios <span class="nav-cnt" id="b-cart">0</span></button>
+      <button type="button" class="nav-tab active" data-tab="ventas" title="Ventas y Objetivos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="nav-lbl">Ventas y Objetivos</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="pedidos" title="Pedidos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <span class="nav-lbl">Pedidos</span>
+        <span class="nav-cnt nav-cnt-attn" id="b-ped">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="stock" title="Stock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span class="nav-lbl">Stock</span>
+        <span class="nav-cnt" id="b-stk">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="cc" title="Ctas. Corrientes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <span class="nav-lbl">Ctas. Corrientes</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="lista" title="Lista de Precios">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span class="nav-lbl">Lista de Precios</span>
+        <span class="nav-cnt nav-cnt-attn" id="b-cart">0</span>
+      </button>
     </nav>
 
     <div class="top-actions">
       <span class="user-lbl" id="user-pill">Demo</span>
-      <button type="button" class="t-btn hide-md" id="btn-export-xlsx" title="Exportar vista actual a Excel">Excel</button>
-      <button type="button" class="t-btn subtle" id="btn-theme" title="Cambiar modo claro / oscuro">Tema</button>
-      <a class="t-btn" href="https://wa.me/5492923461986" target="_blank" rel="noopener">Contacto</a>
-      <button type="button" class="t-btn subtle" id="btn-logout">Salir</button>
+      <a class="rail-wa-btn" href="https://wa.me/5492923461986" target="_blank" rel="noopener" title="Consultar por WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Contacto WhatsApp</span>
+      </a>
+      <div class="rail-util-row">
+        <button type="button" class="t-btn" id="btn-export-xlsx" title="Exportar vista actual a Excel" aria-label="Exportar a Excel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button type="button" class="t-btn subtle" id="btn-theme" title="Cambiar modo claro / oscuro" aria-label="Cambiar tema">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="t-btn subtle" id="btn-logout" title="Salir de la demo" aria-label="Salir">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="context-bar" id="board-ctx">
-    <div class="ctx-left">
-      <span class="ctx-lbl">Vendedor</span>
-      <div class="vend-list" id="vend-seg"></div>
+  <div class="workspace-col">
+  <div class="context-bar">
+    <div class="cmd-left">
+      <button type="button" id="btn-mob-rail" aria-label="Abrir menú">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <h1 class="cmd-title" id="cmd-view-title">Ventas y Objetivos</h1>
     </div>
-    <div class="ctx-right">
-      <input type="search" class="search-input" id="board-search" placeholder="Buscar cliente, orden o artículo...">
-      <button type="button" class="btn-sm" id="btn-clear-board">Limpiar</button>
+    <div class="board-ctx-group" id="board-ctx">
+      <div class="ctx-left">
+        <span class="ctx-lbl">Vendedor</span>
+        <div class="vend-list" id="vend-seg"></div>
+      </div>
+      <div class="ctx-right">
+        <input type="search" class="search-input" id="board-search" placeholder="Buscar cliente, orden o artículo...">
+        <button type="button" class="btn-sm" id="btn-clear-board">Limpiar</button>
+      </div>
     </div>
   </div>
 
@@ -1387,6 +1620,7 @@ table.dt tfoot td {
       </div>
     </section>
   </main>
+  </div>
 </div>
 
 <!-- DRAWER LATERAL -->
@@ -1627,6 +1861,7 @@ document.getElementById("gate-form").addEventListener("submit", (e) => {
 
 document.getElementById("btn-logout").addEventListener("click", () => {
   sessionStorage.removeItem("austral_demo_session");
+  document.body.classList.remove("rail-expanded", "rail-pinned", "mob-rail-open");
   document.getElementById("app").classList.remove("active");
   document.getElementById("gate").style.display = "flex";
 });
@@ -1659,12 +1894,88 @@ function initControls() {
     renderBoard();
   });
 
+  const tabTitles = {
+    ventas: "Ventas y Objetivos",
+    pedidos: "Pedidos",
+    stock: "Stock",
+    cc: "Ctas. Corrientes",
+    lista: "Lista de Precios"
+  };
+
+  // Menú lateral flotante (hover overlay en escritorio + drawer en móvil)
+  const topbar = document.querySelector(".topbar");
+  const btnRail = document.getElementById("btn-rail-expand");
+  const lblRail = btnRail ? btnRail.querySelector(".rail-tog-lbl") : null;
+  let railCloseTimer = null;
+  let suppressRailHover = false;
+
+  function syncRailPinUI() {
+    const pinned = document.body.classList.contains("rail-pinned");
+    if (lblRail) lblRail.textContent = pinned ? "Soltar menú" : "Fijar menú";
+    if (btnRail) btnRail.title = pinned
+      ? "Soltar menú lateral (vuelve a abrirse al pasar el mouse)"
+      : "Fijar menú abierto (por defecto se despliega al pasar el mouse)";
+  }
+  syncRailPinUI();
+
+  if (topbar) {
+    topbar.addEventListener("mouseenter", () => {
+      if (window.innerWidth <= 860 || suppressRailHover) return;
+      if (railCloseTimer) { clearTimeout(railCloseTimer); railCloseTimer = null; }
+      document.body.classList.add("rail-expanded");
+    });
+    topbar.addEventListener("mouseleave", () => {
+      suppressRailHover = false;
+      if (window.innerWidth <= 860 || document.body.classList.contains("rail-pinned")) return;
+      if (railCloseTimer) clearTimeout(railCloseTimer);
+      railCloseTimer = setTimeout(() => {
+        if (!document.body.classList.contains("rail-pinned")) {
+          document.body.classList.remove("rail-expanded");
+        }
+      }, 110);
+    });
+  }
+  if (btnRail) {
+    btnRail.addEventListener("click", () => {
+      if (window.innerWidth <= 860) return;
+      const pinned = document.body.classList.toggle("rail-pinned");
+      if (pinned) {
+        document.body.classList.add("rail-expanded");
+        suppressRailHover = false;
+      } else {
+        document.body.classList.remove("rail-expanded");
+        suppressRailHover = true;
+      }
+      syncRailPinUI();
+    });
+  }
+  const btnMobRail = document.getElementById("btn-mob-rail");
+  if (btnMobRail) btnMobRail.addEventListener("click", () => document.body.classList.toggle("mob-rail-open"));
+  document.addEventListener("click", (e) => {
+    if (document.body.classList.contains("mob-rail-open") && !e.target.closest(".topbar") && !e.target.closest("#btn-mob-rail")) {
+      document.body.classList.remove("mob-rail-open");
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth <= 860) {
+      document.body.classList.remove("rail-expanded", "rail-pinned");
+      syncRailPinUI();
+    }
+  });
+
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.tab = btn.dataset.tab;
       document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b === btn));
       document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + state.tab));
       document.getElementById("board-ctx").style.display = state.tab === "lista" ? "none" : "flex";
+      const titleEl = document.getElementById("cmd-view-title");
+      if (titleEl && tabTitles[state.tab]) titleEl.textContent = tabTitles[state.tab];
+      document.body.classList.remove("mob-rail-open");
+      if (window.innerWidth > 860 && !document.body.classList.contains("rail-pinned")) {
+        document.body.classList.remove("rail-expanded");
+        suppressRailHover = true;
+      }
       renderAll();
     });
   });
